@@ -1,0 +1,13 @@
+{
+  "name": "ANI Python & Odoo Module CI",
+  "description": "Validasi sintaks Python, manifest & XML modul Odoo, serta pytest untuk ekosistem ERP & AI ANI.",
+  "iconName": "ani-mark",
+  "categories": [
+    "Python"
+  ],
+  "filePatterns": [
+    "^pyproject\\.toml$",
+    "^requirements\\.txt$",
+    ".*__manifest__\\.py$"
+  ]
+}

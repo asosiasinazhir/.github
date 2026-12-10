@@ -21,7 +21,7 @@ Setiap perubahan kode pada sistem finansial, ERP, maupun ledger ANI wajib mematu
    - Untuk transaksi wakaf uang, pokok wakaf **tidak boleh berkurang sepeser pun** akibat biaya administrasi, *MDR fee* payment gateway, atau pembulatan. Potongan biaya wajib ditanggung atau ditalangi dari pos operasional/infak terpisah.
 2. **Pemisahan Akun Akad (`PSAK 112` & `PSAK 412`)**:
    - Pencatatan dana wakaf abadi, hasil pengelolaan bersih (termasuk hak imbalan nazhir maks. 10% sesuai UU No. 41/2004 Pasal 12), infak/sedekah, dan dana operasional harus terpisah secara ketat pada tingkat skema data dan jurnal akuntansi.
-3. **Sanitasi Data Pribadi & Kredensial**:
-   - Gunakan data sintetis/dummy untuk pengujian (*unit test* & *fixture*). Jangan pernah menyertakan NIK asli, data anggota produksi, atau rahasia konfigurasi (`.env`, API key, encryption key) dalam commit maupun deskripsi PR.
+3. **Sanitasi Data Pribadi & Kredensial (UU PDP)**:
+   - Patuhi **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)**. Gunakan data sintetis/dummy untuk pengujian (*unit test* & *fixture*). Jangan pernah menyertakan NIK asli, data anggota/wakif produksi, atau rahasia konfigurasi (`.env`, API key, encryption key) dalam commit maupun deskripsi PR.
 4. **Kualitas & Pemeriksaan Sebelum Push**:
-   - Pastikan linter, *type-check*, *unit test*, dan validasi markup/YAML/SVG berjalan bersih sebelum mengajukan Pull Request.
+   - Pastikan linter, *type-check*, *unit test*, dan validasi markup/YAML/SVG berjalan bersih sebelum mengajukan Pull Request. Repositori organisasi dapat menggunakan templat workflow CI dan pemeriksaan keamanan standar yang tersedia di [`workflow-templates/`](./workflow-templates/).

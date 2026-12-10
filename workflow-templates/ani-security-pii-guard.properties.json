@@ -1,0 +1,12 @@
+{
+  "name": "ANI Security & UU PDP Hygiene Guard",
+  "description": "Pemeriksaan otomatis kebocoran kredensial, file konfigurasi sensitif, dan pola PII (UU No. 27/2022 PDP) sesuai SECURITY.md ANI.",
+  "iconName": "ani-mark",
+  "categories": [
+    "Security",
+    "Compliance"
+  ],
+  "filePatterns": [
+    ".*"
+  ]
+}

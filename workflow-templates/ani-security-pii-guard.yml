@@ -1,0 +1,81 @@
+name: ANI Security & UU PDP Hygiene Guard
+
+on:
+  push:
+    branches:
+      - $default-branch
+  pull_request:
+    branches:
+      - $default-branch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-hygiene:
+    name: Check Forbidden Files & Credential Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan tracked files for sensitive artifacts and secrets
+        run: |
+          python3 - <<'EOF'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\x00")
+          files = [f.decode("utf-8", errors="replace") for f in tracked if f]
+
+          forbidden_exact = {".env", ".env.production", "wp-config.php", "id_rsa", "id_ed25519"}
+          forbidden_suffixes = (".pem", ".key", ".p12", ".pfx")
+
+          patterns = [
+              ("GitHub Classic Token", re.compile(r"ghp_[A-Za-z0-9]{20,}")),
+              ("GitHub Fine-Grained Token", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
+              ("AWS Access Key", re.compile(r"AKIA[0-9A-Z]{16}")),
+              ("Private Key Header", re.compile(r"-----BEGIN (?:[A-Z ]* )?PRIVATE KEY-----")),
+              ("ANI Secretariat Key Assignment", re.compile(r"ANI_SEK_KEY\s*=\s*['\"]?[A-Za-z0-9+/=_-]{8,}")),
+          ]
+
+          violations = []
+          for rel_path in files:
+              name = os.path.basename(rel_path)
+              if name in forbidden_exact or name.endswith(forbidden_suffixes):
+                  violations.append(f"Forbidden sensitive file tracked: {rel_path}")
+                  continue
+
+              if not os.path.isfile(rel_path):
+                  continue
+              with open(rel_path, "rb") as fh:
+                  raw = fh.read()
+              if b"\x00" in raw:
+                  continue
+
+              text = raw.decode("utf-8", errors="replace")
+              for idx, line in enumerate(text.splitlines(), start=1):
+                  for label, regex in patterns:
+                      if regex.search(line):
+                          violations.append(f"{label} detected in {rel_path}:{idx}")
+
+          if violations:
+              print("::error::Security hygiene check failed:")
+              for item in violations:
+                  print(f"  - {item}")
+              sys.exit(1)
+
+          print(f"OK: Scanned {len(files)} tracked files with zero security hygiene violations.")
+          EOF

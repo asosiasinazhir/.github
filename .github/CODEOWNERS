@@ -1,0 +1,8 @@
+# Default owners for organization governance, workflows, and engineering standards
+* @asosiasinazhir/divisi-inovasi-digitalisasi
+
+# Institutional profile, official contacts, and governance policies require DPP & Divisi Inovasi review
+/profile/README.md @asosiasinazhir/divisi-inovasi-digitalisasi @asosiasinazhir/dpp-e-sekretariat-pusat
+/CODE_OF_CONDUCT.md @asosiasinazhir/dpp-e-sekretariat-pusat @asosiasinazhir/divisi-inovasi-digitalisasi
+/SECURITY.md @asosiasinazhir/divisi-inovasi-digitalisasi @asosiasinazhir/dpp-e-sekretariat-pusat
+/SUPPORT.md @asosiasinazhir/dpp-e-sekretariat-pusat @asosiasinazhir/divisi-inovasi-digitalisasi

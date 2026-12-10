@@ -1,0 +1,48 @@
+name: Kepatuhan Syariah, Regulasi & Dokumentasi
+description: Usulkan pembaruan dokumentasi, kepatuhan PSAK 112/412, UU No. 41/2004, SKKNI 47/2021, UU PDP, atau profil organisasi ANI
+title: "[Docs/Compliance]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gunakan formulir ini untuk mengusulkan perbaikan dokumentasi, keselarasan standar syariah, atau pembaruan informasi kelembagaan **Asosiasi Nazhir Indonesia (ANI)**.
+        **Catatan Keamanan:** Untuk pelaporan kerentanan keamanan atau kebocoran data pribadi, **jangan** membuat issue publik — lihat [SECURITY.md](https://github.com/asosiasinazhir/.github/blob/main/SECURITY.md) atau kirim laporan privat ke `info@ani.or.id`.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Ruang Lingkup / Topik
+      description: Pilih area regulasi, standar, atau dokumentasi yang relevan.
+      options:
+        - Profil Organisasi & Tata Kelola (.github)
+        - Kepatuhan Syariah & PSAK 112/412
+        - Regulasi Wakaf (UU 41/2004 & PP 42/2006)
+        - Kompetensi & Sertifikasi (SKKNI 47/2021 / LSP BWI)
+        - Pelindungan Data Pribadi (UU No. 27/2022 PDP)
+        - Dokumentasi Teknis Repositori
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Ringkasan Usulan / Koreksi
+      description: Jelaskan bagian dokumen atau aspek kepatuhan yang perlu diperbarui atau disempurnakan.
+      placeholder: Cantumkan bagian dokumen, ketidaksesuaian yang ditemukan, dan usulan perbaikannya...
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Referensi Regulasi / Dokumen / Tautan
+      description: Opsional — cantumkan dasar hukum, fatwa, pasal PSAK, atau tautan halaman terkait.
+      placeholder: |
+        - Contoh: UU No. 41/2004 Pasal 12 / PSAK 412 / tautan PR atau halaman
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pemeriksaan Awal
+      options:
+        - label: Saya memastikan usulan ini tidak memuat data pribadi (NIK/KTP), dokumen internal rahasia, atau kredensial.
+          required: true

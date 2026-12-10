@@ -92,7 +92,7 @@ Kemitraan strategis nasional bersama **Kemenag RI**, **BWI**, **Bank Indonesia**
   <tr>
     <td width="50%" valign="top">
 
-#### 🏛️ [`waqf-odoo-modules`](https://github.com/asosiasinazhir/waqf-odoo-modules) & [`waqf-odoo-docker`](https://github.com/asosiasinazhir/waqf-odoo-docker)
+#### 🏛️ [`waqf-odoo-modules`](https://github.com/asosiasinazhir/waqf-odoo-modules) & [`waqf-odoo-docker`](https://github.com/asosiasinazhir/waqf-odoo-docker) · [![Odoo 18/19](https://img.shields.io/badge/Odoo_18%2F19-714B67?style=flat-square)](https://github.com/asosiasinazhir/waqf-odoo-modules)
 **Suite ERP Nazhir Wakaf berbasis Odoo 18/19** dengan dukungan akuntansi syariah `PSAK 412/112`, tata kelola `AIW/APAIW`, skema kompetensi `LSP BWI`, dan penyaluran manfaat *mauquf 'alaih* — kolaborasi bersama Amal Produktif & FWP.
 
 </td>
@@ -112,7 +112,7 @@ Kemitraan strategis nasional bersama **Kemenag RI**, **BWI**, **Bank Indonesia**
 </td>
     <td width="50%" valign="top">
 
-#### 🛡️ Portal e-Sekretariat & Keanggotaan ([`ani.or.id`](https://www.ani.or.id))
+#### 🛡️ Portal e-Sekretariat & Keanggotaan ([`ani.or.id`](https://www.ani.or.id)) · [![e-Sekretariat](https://img.shields.io/badge/e--Sekretariat-01995E?style=flat-square)](https://www.ani.or.id)
 **Sistem keanggotaan nasional berjenjang** (Anggota Biasa & Pra-Anggota), proteksi PII/NIK dengan kriptografi `libsodium` + HMAC-SHA256 *Blind Index*, e-Office persuratan DPP, dan validasi sertifikat CWC™ berbasis QR Code.
 
 </td>
@@ -193,6 +193,20 @@ Kemitraan strategis nasional bersama **Kemenag RI**, **BWI**, **Bank Indonesia**
 | **2030** | **Kematangan Ekosistem** | Ekosistem Mandiri (*Self-Sustaining*) · **85% Adopsi Anggota** · Whitepaper Transformasi Digital Nazhir |
 
 </details>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/asosiasinazhir/.github/main/assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/asosiasinazhir/.github/main/assets/divider-light.svg" />
+  <img alt="" src="https://raw.githubusercontent.com/asosiasinazhir/.github/main/assets/divider-dark.svg" width="100%" />
+</picture>
+
+### 🤝 Tata Kelola Open-Source & Kolaborasi
+
+Seluruh repositori publik di bawah organisasi [`asosiasinazhir`](https://github.com/asosiasinazhir) mewarisi standar kontribusi, pelaporan isu, dan keamanan terpadu:
+
+- **Kontribusi & Kode Etik**: [Panduan Kontribusi (`CONTRIBUTING.md`)](https://github.com/asosiasinazhir/.github/blob/main/CONTRIBUTING.md) · [Kode Etik (`CODE_OF_CONDUCT.md`)](https://github.com/asosiasinazhir/.github/blob/main/CODE_OF_CONDUCT.md)
+- **Keamanan & Layanan**: [Kebijakan Keamanan (`SECURITY.md`)](https://github.com/asosiasinazhir/.github/blob/main/SECURITY.md) · [Dukungan Resmi (`SUPPORT.md`)](https://github.com/asosiasinazhir/.github/blob/main/SUPPORT.md)
+- **Templat & Otomasi Organisasi**: [Repositori `.github` & Starter Workflows](https://github.com/asosiasinazhir/.github)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/asosiasinazhir/.github/main/assets/divider-dark.svg" />

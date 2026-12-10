@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Asosiasi Nazhir Indonesia">
+  <defs>
+    <linearGradient id="aniMarkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06281e" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="aniMarkEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#01995e" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#aniMarkBg)" stroke="#1e293b" stroke-width="2" />
+  <polygon points="32,12 50,32 32,52 14,32" fill="none" stroke="url(#aniMarkEmerald)" stroke-width="3.5" stroke-linejoin="round" />
+  <polygon points="32,20 44,32 32,44 20,32" fill="url(#aniMarkEmerald)" fill-opacity="0.22" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="4.5" fill="#f59e0b" />
+</svg>

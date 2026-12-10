@@ -1,0 +1,12 @@
+{
+  "name": "ANI Node.js / TypeScript CI",
+  "description": "Pipeline CI standar untuk repositori TypeScript/Node.js ekosistem ANI (lint, typecheck, test, build dengan pnpm atau npm).",
+  "iconName": "ani-mark",
+  "categories": [
+    "JavaScript",
+    "TypeScript"
+  ],
+  "filePatterns": [
+    "^package\\.json$"
+  ]
+}

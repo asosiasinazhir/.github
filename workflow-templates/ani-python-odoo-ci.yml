@@ -1,0 +1,79 @@
+name: ANI Python & Odoo Module CI
+
+on:
+  push:
+    branches:
+      - $default-branch
+  pull_request:
+    branches:
+      - $default-branch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Validate Python, Odoo Manifest/XML & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python syntax, Odoo manifests, and XML files
+        run: |
+          python3 -m compileall -q .
+          python3 - <<'EOF'
+          import ast
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path(".")
+          skip_dirs = {".git", ".venv", "venv", "node_modules", "__pycache__"}
+
+          def should_skip(path: pathlib.Path) -> bool:
+              return any(part in skip_dirs for part in path.parts)
+
+          manifest_count = 0
+          for manifest in sorted(root.rglob("__manifest__.py")):
+              if should_skip(manifest):
+                  continue
+              data = ast.literal_eval(manifest.read_text(encoding="utf-8"))
+              assert isinstance(data, dict), f"{manifest} must evaluate to dict"
+              for key in ("name", "version", "license"):
+                  assert data.get(key), f"{manifest} missing required key: {key}"
+              manifest_count += 1
+              print(f"OK MANIFEST: {manifest}")
+
+          xml_count = 0
+          for xml_file in sorted(root.rglob("*.xml")):
+              if should_skip(xml_file):
+                  continue
+              ET.parse(xml_file)
+              xml_count += 1
+
+          print(f"OK: Compiled Python files, validated {manifest_count} Odoo manifests and {xml_count} XML files.")
+          EOF
+
+      - name: Run pytest if test suite exists
+        run: |
+          if [ -d "tests" ]; then
+            if [ -f "requirements.txt" ]; then
+              python -m pip install -r requirements.txt
+            elif [ -f "pyproject.toml" ]; then
+              python -m pip install -e .
+            fi
+            python -m pip install --upgrade pytest
+            pytest
+          else
+            echo "No tests/ directory found; skipping pytest."
+          fi
